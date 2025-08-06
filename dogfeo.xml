@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mujoco model="dog">
+  <compiler angle="radian" coordinate="local" inertiafromgeom="true" settotalmass="25"/>
+  <option gravity="0 0 -9.81" timestep="0.005"/>
+
+  <default>
+    <joint armature="0.4" damping="0.3" limited="true" stiffness="40"/>
+    <geom condim="3" friction="1.2 0.5 0.3" rgba="0.7 0.5 0.3 1"/>
+    <muscle ctrlrange="0 1" scale="10"/>
+  </default>
+
+  <worldbody>
+    <light diffuse="1 1 1" dir="0 0 -1" directional="true" pos="0 0 3"/>
+    <geom name="floor" type="plane" size="50 50 0.1" rgba="0.9 0.9 0.9 1"/>
+
+    <body name="torso" pos="0 0 0.6">
+      <joint name="rootx" type="slide" axis="1 0 0" range="-2 2"/>
+      <joint name="rootz" type="slide" axis="0 0 1" range="-1 1"/>
+      <joint name="rooty" type="hinge" axis="0 1 0" range="-0.5 0.5"/>
+      <geom name="torso" type="box" size="0.6 0.25 0.2"/>
+      <geom name="head" type="sphere" size="0.12" pos="0.6 0 0.2"/>
+
+      <!-- ✅ Tail Definition -->
+      <body name="tail_base" pos="-0.4 0 0.1">
+        <joint name="tail_base_joint" type="hinge" axis="0 1 0" range="-0.5 0.5"/>
+        <geom name="tail_base_geom" type="capsule" size="0.03" fromto="0 0 0 -0.1 0 0.1"/>
+        <site name="tail_base_site" pos="-0.1 0 0.1" size="0.02"/>
+        <body name="tail_tip" pos="-0.1 0 0.1">
+          <joint name="tail_tip_joint" type="hinge" axis="0 1 0" range="-0.5 0.5"/>
+          <geom name="tail_tip_geom" type="capsule" size="0.02" fromto="0 0 0 -0.1 0 0.1"/>
+          <site name="tail_tip_site" pos="-0.2 0 0.1" size="0.02"/>
+        </body>
+      </body>
+
+      <!-- ✅ Front Left Leg -->
+      <body name="front_left_leg" pos="0.3 0.2 -0.2">
+        <joint name="fthigh_l" type="hinge" axis="0 1 0" range="-1 1"/>
+        <geom name="fthigh_l_geom" type="capsule" size="0.05" fromto="0 0 0 0 0 -0.22"/>
+        <site name="fthigh_l_site" pos="0 0 -0.1" size="0.02"/>
+        <body name="fshin_l" pos="0 0 -0.22">
+          <joint name="fshin_l" type="hinge" axis="0 1 0" range="-1 1"/>
+          <geom name="fshin_l_geom" type="capsule" size="0.04" fromto="0 0 0 0 0 -0.18"/>
+          <site name="fshin_l_site" pos="0 0 -0.1" size="0.02"/>
+        </body>
+      </body>
+
+      <!-- ✅ Back Left Leg -->
+      <body name="back_left_leg" pos="-0.3 0.2 -0.2">
+        <joint name="bthigh_l" type="hinge" axis="0 1 0" range="-1 1"/>
+        <geom name="bthigh_l_geom" type="capsule" size="0.05" fromto="0 0 0 0 0 -0.22"/>
+        <site name="bthigh_l_site" pos="0 0 -0.1" size="0.02"/>
+        <body name="bshin_l" pos="0 0 -0.22">
+          <joint name="bshin_l" type="hinge" axis="0 1 0" range="-1 1"/>
+          <geom name="bshin_l_geom" type="capsule" size="0.04" fromto="0 0 0 0 0 -0.18"/>
+          <site name="bshin_l_site" pos="0 0 -0.1" size="0.02"/>
+        </body>
+      </body>
+
+      <!-- ✅ Front Right Leg -->
+      <body name="front_right_leg" pos="0.3 -0.2 -0.2">
+        <joint name="fthigh_r" type="hinge" axis="0 1 0" range="-1 1"/>
+        <geom name="fthigh_r_geom" type="capsule" size="0.05" fromto="0 0 0 0 0 -0.22"/>
+        <site name="fthigh_r_site" pos="0 0 -0.1" size="0.02"/>
+        <body name="fshin_r" pos="0 0 -0.22">
+          <joint name="fshin_r" type="hinge" axis="0 1 0" range="-1 1"/>
+          <geom name="fshin_r_geom" type="capsule" size="0.04" fromto="0 0 0 0 0 -0.18"/>
+          <site name="fshin_r_site" pos="0 0 -0.1" size="0.02"/>
+        </body>
+      </body>
+
+      <!-- ✅ Back Right Leg -->
+      <body name="back_right_leg" pos="-0.3 -0.2 -0.2">
+        <joint name="bthigh_r" type="hinge" axis="0 1 0" range="-1 1"/>
+        <geom name="bthigh_r_geom" type="capsule" size="0.05" fromto="0 0 0 0 0 -0.22"/>
+        <site name="bthigh_r_site" pos="0 0 -0.1" size="0.02"/>
+        <body name="bshin_r" pos="0 0 -0.22">
+          <joint name="bshin_r" type="hinge" axis="0 1 0" range="-1 1"/>
+          <geom name="bshin_r_geom" type="capsule" size="0.04" fromto="0 0 0 0 0 -0.18"/>
+          <site name="bshin_r_site" pos="0 0 -0.1" size="0.02"/>
+        </body>
+      </body>
+
+    </body>
+  </worldbody>
+
+  <!-- ✅ Tendons -->
+  <tendon>
+    <spatial name="front_left_tendon">
+      <site site="fthigh_l_site"/>
+      <site site="fshin_l_site"/>
+    </spatial>
+    <spatial name="back_left_tendon">
+      <site site="bthigh_l_site"/>
+      <site site="bshin_l_site"/>
+    </spatial>
+    <spatial name="front_right_tendon">
+      <site site="fthigh_r_site"/>
+      <site site="fshin_r_site"/>
+    </spatial>
+
+    <spatial name="back_right_tendon">
+      <site site="bthigh_r_site"/>
+      <site site="bshin_r_site"/>
+    </spatial>
+
+    <spatial name="tail_tendon">
+      <site site="tail_base_site"/>
+      <site site="tail_tip_site"/>
+    </spatial>
+  </tendon>
+
+  <!-- ✅ Muscles -->
+  <actuator>
+    <muscle name="fthigh_l_muscle" tendon="front_left_tendon" ctrlrange="0 1" scale="10" lengthrange="0.15 0.3"/>
+    <muscle name="bthigh_l_muscle" tendon="back_left_tendon" ctrlrange="0 1" scale="10" lengthrange="0.15 0.3"/>
+    <muscle name="fthigh_r_muscle" tendon="front_right_tendon" ctrlrange="0 1" scale="10" lengthrange="0.15 0.3"/>
+    <muscle name="bthigh_r_muscle" tendon="back_right_tendon" ctrlrange="0 1" scale="10" lengthrange="0.15 0.3"/>
+    
+    <muscle name="tail_muscle" tendon="tail_tendon" ctrlrange="0 1" scale="5" lengthrange="0.1 0.2"/>
+  </actuator>
+</mujoco>
+  
